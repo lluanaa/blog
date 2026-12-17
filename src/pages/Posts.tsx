@@ -21,7 +21,7 @@ export default function Posts() {
 
   useSeo({
     title: t('posts.title'),
-    description: `${posts.length} posts sobre bugs, arquitetura, ferramentas e o dia a dia de dev.`,
+    description: t('posts.seoDescription', { count: posts.length }),
     path: '/posts',
   })
 

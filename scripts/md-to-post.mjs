@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Converte um arquivo .md (com frontmatter) num post .ts e registra em index.ts.
+// Converts a .md file (with frontmatter) into a .ts post and registers it in index.ts.
 //
-// Formato esperado do .md:
+// Expected .md format:
 //
 // ---
 // slug: field-mask
-// title: titulo em portugues
+// title: title in portuguese
 // title_en: title in english
-// excerpt: resumo em portugues
+// excerpt: summary in portuguese
 // excerpt_en: summary in english
 // date: 2025-04-20
 // readTime: 8
@@ -15,11 +15,11 @@
 // gopher: /images/GOPHER_LAPTOP.png
 // ---
 //
-// conteudo em portugues (markdown normal, pode usar ```code``` etc)
+// content in portuguese (plain markdown, ```code``` etc. allowed)
 //
 // <!-- en -->
 //
-// content in english (opcional; se nao tiver, content_en fica vazio)
+// content in english (optional; if missing, content_en stays empty)
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -32,13 +32,13 @@ const indexPath = path.join(postsDir, 'index.ts')
 const [, , mdPathArg] = process.argv
 
 if (!mdPathArg) {
-  console.error('uso: npm run md-to-post -- caminho/para/post.md')
+  console.error('usage: npm run md-to-post -- path/to/post.md')
   process.exit(1)
 }
 
 const mdPath = path.resolve(mdPathArg)
 if (!existsSync(mdPath)) {
-  console.error(`arquivo não encontrado: ${mdPath}`)
+  console.error(`file not found: ${mdPath}`)
   process.exit(1)
 }
 
@@ -46,13 +46,13 @@ const raw = readFileSync(mdPath, 'utf8').replace(/\r\n/g, '\n')
 
 const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
 if (!fmMatch) {
-  console.error('não encontrei frontmatter (bloco --- ... --- no topo do arquivo)')
+  console.error('frontmatter not found (--- ... --- block at the top of the file)')
   process.exit(1)
 }
 
 const [, fmBlock, body] = fmMatch
 
-// parser simples de "chave: valor" (uma linha por chave, sem YAML aninhado)
+// simple "key: value" parser (one line per key, no nested YAML)
 const meta = {}
 for (const line of fmBlock.split('\n')) {
   if (!line.trim()) continue
@@ -65,7 +65,7 @@ for (const line of fmBlock.split('\n')) {
 const required = ['slug', 'title', 'date']
 for (const key of required) {
   if (!meta[key]) {
-    console.error(`frontmatter sem campo obrigatório: ${key}`)
+    console.error(`frontmatter missing required field: ${key}`)
     process.exit(1)
   }
 }
@@ -85,7 +85,7 @@ const slug = meta.slug
 const postFile = path.join(postsDir, `${slug}.ts`)
 const isUpdate = existsSync(postFile)
 
-// escapa backticks e ${ pra não quebrar o template literal
+// escape backticks and ${ so the template literal doesn't break
 const escapeTemplate = (s) => s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')
 
 const esc = (s) => (s || '').replace(/'/g, "\\'")
@@ -112,9 +112,9 @@ ${escapeTemplate(enContent)}
 `
 
 writeFileSync(postFile, template)
-console.log(isUpdate ? `atualizado: ${postFile}` : `criado: ${postFile}`)
+console.log(isUpdate ? `updated: ${postFile}` : `created: ${postFile}`)
 
-// wire into index.ts (idempotente: só registra se ainda não estiver lá)
+// wire into index.ts (idempotent: only registers if not already there)
 const camelCase = slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
 
 let indexSrc = readFileSync(indexPath, 'utf8')
@@ -122,7 +122,7 @@ const eol = indexSrc.includes('\r\n') ? '\r\n' : '\n'
 const alreadyRegistered = indexSrc.includes(`from './${slug}'`)
 
 if (alreadyRegistered) {
-  console.log(`já registrado em ${indexPath}, nada a fazer`)
+  console.log(`already registered in ${indexPath}, nothing to do`)
 } else {
   const importLine = `import { post as ${camelCase} } from './${slug}'${eol}`
   const lastImportMatch = [...indexSrc.matchAll(/^import .*\r?\n/gm)].pop()
@@ -139,7 +139,7 @@ if (alreadyRegistered) {
   )
 
   writeFileSync(indexPath, indexSrc)
-  console.log(`atualizado: ${indexPath}`)
+  console.log(`updated: ${indexPath}`)
 }
 
-console.log('\npronto! bora conferir no npm run dev')
+console.log('\ndone! check it out with npm run dev')

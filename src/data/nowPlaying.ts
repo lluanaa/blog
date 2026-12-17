@@ -1,6 +1,6 @@
-// Adicione músicas aqui. O blog escolhe automaticamente a do dia (rotação diária).
-// Para adicionar: cole o Spotify track ID (parte final da URL da música)
-// Ex: open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC → ID é "4uLU6hMCjMI75M1A2tKUQC"
+// Add songs here. The blog automatically picks the song of the day (daily rotation).
+// To add one: paste the Spotify track ID (the last part of the song's URL)
+// e.g. open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC → ID is "4uLU6hMCjMI75M1A2tKUQC"
 
 const tracks = [
   '2id1QYxf3wQJ92uRUaEjrp',

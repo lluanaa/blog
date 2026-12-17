@@ -11,7 +11,7 @@ const indexPath = path.join(postsDir, 'index.ts')
 const [, , slugArg, ...titleParts] = process.argv
 
 if (!slugArg) {
-  console.error('uso: npm run new-post -- <slug> "titulo do post"')
+  console.error('usage: npm run new-post -- <slug> "post title"')
   process.exit(1)
 }
 
@@ -27,7 +27,7 @@ const title = titleParts.join(' ') || slug
 const postFile = path.join(postsDir, `${slug}.ts`)
 
 if (existsSync(postFile)) {
-  console.error(`já existe: ${postFile}`)
+  console.error(`already exists: ${postFile}`)
   process.exit(1)
 }
 
@@ -55,7 +55,7 @@ export const post: Post = {
 `
 
 writeFileSync(postFile, template)
-console.log(`criado: ${postFile}`)
+console.log(`created: ${postFile}`)
 
 // wire into index.ts
 const camelCase = slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
@@ -79,5 +79,5 @@ indexSrc = indexSrc.replace(
 )
 
 writeFileSync(indexPath, indexSrc)
-console.log(`atualizado: ${indexPath}`)
-console.log('\nagora só preencher o conteúdo em', postFile)
+console.log(`updated: ${indexPath}`)
+console.log('\nnow just fill in the content in', postFile)

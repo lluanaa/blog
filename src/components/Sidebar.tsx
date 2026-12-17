@@ -26,7 +26,7 @@ export default function Sidebar() {
         <span className="status-online">{t('sidebar.online')}</span>
       </div>
 
-      {/* música do dia */}
+      {/* song of the day */}
       <div className="glass sidebar-music">
         <div className="label-upper" style={{ marginBottom: '10px' }}>{t('sidebar.music')}</div>
         <iframe
@@ -36,7 +36,7 @@ export default function Sidebar() {
           style={{ border: 'none' }}
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
-          title="música do dia"
+          title="song of the day"
         />
       </div>
 

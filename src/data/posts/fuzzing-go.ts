@@ -182,6 +182,6 @@ it's not a tool to use everywhere, but for a function that handles data coming f
 `,
   date: '2026-07-26',
   readTime: 6,
-  tags: ['golang', 'testes', 'fuzzing'],
+  tags: ['golang', 'testing', 'fuzzing'],
   gopher: '/images/BLUE_GOPHER.png',
 }

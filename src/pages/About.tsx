@@ -25,7 +25,7 @@ export default function About() {
   const { t } = useTranslation()
   const nowItems = t('about.nowItems', { returnObjects: true }) as string[]
 
-  useSeo({ title: t('nav.about'), path: '/sobre' })
+  useSeo({ title: t('nav.about'), description: t('seo.description'), path: '/sobre' })
 
   return (
     <div className="about-page">

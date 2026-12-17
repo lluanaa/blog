@@ -354,6 +354,6 @@ if you have a favorite I didn't mention here, let me know in the comments.
 `,
   date: '2026-07-24',
   readTime: 5,
-  tags: ['comandos', 'produtividade', 'linux'],
+  tags: ['commands', 'productivity', 'linux'],
   gopher: '/images/BATMAN_GOPHER.png',
 }

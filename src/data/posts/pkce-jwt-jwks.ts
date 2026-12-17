@@ -208,7 +208,7 @@ three pieces, three different problems. together, they're what makes login with 
 `,
   date: '2026-07-26',
   readTime: 9,
-  tags: ['autenticação', 'oauth2', 'jwt'],
+  tags: ['authentication', 'oauth2', 'jwt'],
   featured: true,
   gopher: '/images/DRAWING_GOPHER.png',
 }
