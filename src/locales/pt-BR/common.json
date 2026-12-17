@@ -14,7 +14,8 @@
     "search": "pesquisar...",
     "all": "todos",
     "empty": "nenhum post encontrado :(",
-    "readTime": "{{min}} min"
+    "readTime": "{{min}} min",
+    "seoDescription": "{{count}} posts sobre bugs, arquitetura, ferramentas e o dia a dia de dev."
   },
   "post": {
     "back": "~ voltar",
@@ -89,5 +90,13 @@
     "success": "mensagem enviada. obrigada! 🩷",
     "sendAnother": "enviar outra",
     "entries": "// inspirações"
+  },
+  "seo": {
+    "description": "blog pessoal sobre bugs, decisões de arquitetura, ferramentas aprendidas e a ocasional crise existencial de dev."
+  },
+  "notFound": {
+    "title": "página não encontrada",
+    "message": "essa rota não existe, mas o blog sim ♡",
+    "back": "voltar pro início"
   }
 }

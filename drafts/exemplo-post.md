@@ -6,7 +6,7 @@ excerpt: resumo curto (1-2 frases) que aparece nos cards e nas prévias.
 excerpt_en: short summary (1-2 sentences) shown in cards and previews.
 date: 2026-07-24
 readTime: 5
-tags: golang, produtividade
+tags: golang, productivity
 gopher: /images/GOPHER_LAPTOP.png
 ---
 

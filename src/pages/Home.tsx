@@ -12,7 +12,7 @@ export default function Home() {
 
   useSeo({
     title: t('nav.home'),
-    description: 'blog pessoal sobre bugs, decisões de arquitetura, ferramentas aprendidas e a ocasional crise existencial de dev.',
+    description: t('seo.description'),
     path: '/',
   })
 

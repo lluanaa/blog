@@ -14,7 +14,8 @@
     "search": "search...",
     "all": "all",
     "empty": "no posts found :(",
-    "readTime": "{{min}} min"
+    "readTime": "{{min}} min",
+    "seoDescription": "{{count}} posts about bugs, architecture, tools and everyday dev life."
   },
   "post": {
     "back": "~ back",
@@ -89,5 +90,13 @@
     "success": "message sent. thank you! 🩷",
     "sendAnother": "send another",
     "entries": "// inspirations"
+  },
+  "seo": {
+    "description": "personal blog about bugs, architecture decisions, tools learned and the occasional dev existential crisis."
+  },
+  "notFound": {
+    "title": "page not found",
+    "message": "this route doesn't exist, but the blog does ♡",
+    "back": "back to home"
   }
 }
